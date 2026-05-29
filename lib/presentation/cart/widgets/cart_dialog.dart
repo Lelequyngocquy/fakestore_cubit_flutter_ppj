@@ -4,12 +4,13 @@ import '../cubit/cart_cubit.dart';
 import '../cubit/cart_state.dart';
 
 void showCartDialog(BuildContext context) {
+  final cartCubit = context.read<CartCubit>();
   showDialog(
     context: context,
     builder: (BuildContext dialogContext) {
       // 1. TRUYỀN CUBIT VÀO TRONG DIALOG
       return BlocProvider.value(
-        value: context.read<CartCubit>(),
+        value: cartCubit,
         child: Dialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
@@ -57,7 +58,7 @@ void showCartDialog(BuildContext context) {
                               icon: const Icon(Icons.delete, color: Colors.red),
                               onPressed: () {
                                 // Tái sử dụng hàm toggle đã viết ở bài trước để xóa item
-                                context.read<CartCubit>().toggleCartItem(item);
+                                cartCubit.toggleCartItem(item);
                               },
                             ),
                           );

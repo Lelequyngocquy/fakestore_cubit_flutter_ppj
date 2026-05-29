@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'data/repositories/product_repository_impl.dart';
-import 'presentation/product/cubit/product_cubit.dart';
-import 'presentation/product/views/product_page.dart';
 import 'domain/usecases/get_products_usecase.dart';
 
 import 'presentation/cart/cubit/cart_cubit.dart';
+import 'presentation/home/home_page.dart';
 
 void main() {
   final productRepository = ProductRepositoryImpl();
@@ -21,20 +20,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [BlocProvider(create: (context) => CartCubit())],
+    // core structure that divides which cubit
+    // is responsible for which part of the application
+    return BlocProvider(
+      create: (context) => CartCubit(),
+      // provide CarCubit for the whole app since we need to access it in multiple places
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Fake Store Cubit MVVM',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         ),
-
-        home: BlocProvider(
-          create: (context) =>
-              ProductCubit(getProductsUseCase: getProductsUseCase),
-          child: const ProductPage(),
-        ),
+        home: HomePage(getProductsUseCase: getProductsUseCase),
       ),
     );
   }
